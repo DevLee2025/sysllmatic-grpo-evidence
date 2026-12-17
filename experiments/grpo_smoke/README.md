@@ -204,5 +204,8 @@ correctness-first command without renaming the candidate.
 Scholar job `480810` completed this generation. The published package is
 [`results/pkb1-adapter-480810/`](results/pkb1-adapter-480810/), with candidate
 SHA-256 `45c57a796706255764bd120f804263353e79c7d9c9d380204276d437efb7c701`
-and attempt ID `69d2f9e944314603`. Evaluation fields remain `not_run` for the
-evaluator to fill.
+and attempt ID `69d2f9e944314603`. The original `attempt.json` records the
+state at generation time. On November 4, Manas Maligi reported 5/5 correct
+trials on both A40s and near-parity timing. See the
+[evaluation report](results/pkb1-adapter-480810/REPORT.md#november-4-evaluation)
+and [evaluation summary](results/pkb1-adapter-480810/evaluation_summary.json).

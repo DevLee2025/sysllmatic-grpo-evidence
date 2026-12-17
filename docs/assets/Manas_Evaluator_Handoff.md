@@ -1,5 +1,10 @@
 # Manas evaluator handoff
 
+**Completed November 4, 2026.** Manas Maligi evaluated the October 26
+checkpoint-5 candidate on two Scholar A40s. Both ranks passed all five trials
+and timing was near parity. See the [evaluation results](../../experiments/grpo_smoke/results/pkb1-adapter-480810/REPORT.md#november-4-evaluation).
+The October 5 files below document the earlier interface check.
+
 This page identifies the exact artifacts for the first model-to-evaluator integration and defines the pass condition. The target is one ParallelKernelBench reference task and one recorded candidate, with correctness established before any timing result is accepted.
 
 ## Direct artifacts

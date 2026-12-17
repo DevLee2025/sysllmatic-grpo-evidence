@@ -1,8 +1,10 @@
 # SysLLMatic GRPO evidence
 
-This repository is a public evidence snapshot for Andre Lee's Fall 2026 work in Purdue University's Vertically Integrated Projects Pre-trained Models team. It documents a small GRPO training-infrastructure pilot, a fixed candidate-generation interface, and the completed Purdue Scholar A40 follow-up.
+This repository documents the Fall 2026 multi-GPU pilot by Andre Lee, Srreyansh Sethi, and Manas Maligi on Purdue University's VIP Pre-trained Models team. It includes Andre's training and generation records and a summary of Manas's independent evaluation.
 
-The completed result is intentionally narrow: the CPU pilot verifies the basic path, and the A40 run verifies five optimizer steps with a pinned Qwen checkpoint and real arithmetic reward. Neither shows that GRPO improves code correctness or speed. The archived candidate demonstrates the model-to-evaluator handoff format and has not been evaluated as an optimization.
+**[November 4 evaluation](experiments/grpo_smoke/results/pkb1-adapter-480810/REPORT.md#november-4-evaluation):** One generated all-reduce implementation passed **5/5 correctness trials** on two Purdue Scholar A40 GPUs. Both GPUs matched the reference on every trial. The reference averaged 0.345188 ms and the candidate averaged 0.344549 ms (1.001855×). Both used the same algorithm and ran at effectively the same speed.
+
+The five-step GRPO run used arithmetic rewards to check training and checkpoint recovery. The evaluation tested one fixed candidate. Whether execution feedback improves later revisions remains an open question.
 
 ## Evidence map
 
@@ -13,9 +15,10 @@ The completed result is intentionally narrow: the CPU pilot verifies the basic p
 | The candidate generator records fixed settings and a shared attempt schema | [`generate_candidate.py`](experiments/grpo_smoke/generate_candidate.py), [`attempt_record.schema.json`](experiments/grpo_smoke/attempt_record.schema.json), and the [archived attempt](experiments/grpo_smoke/results/20261005T211133Z_pkb1_candidate_interface_cpu/attempt.json) |
 | The five-step Qwen GPU path completed on a Scholar A40 | [concise report](docs/assets/Andre_A40_GRPO_Report_2026-10-19.md), [run report](experiments/grpo_smoke/results/gpu-20261019T053121Z-478360/REPORT.md), and [machine-readable summary](experiments/grpo_smoke/results/gpu-20261019T053121Z-478360/summary.json) |
 | The checkpoint-5 adapter produced a fixed PKB problem 1 candidate | [candidate package](experiments/grpo_smoke/results/pkb1-adapter-480810/), [attempt metadata](experiments/grpo_smoke/results/pkb1-adapter-480810/attempt.json), and [handoff report](experiments/grpo_smoke/results/pkb1-adapter-480810/REPORT.md) |
+| Both GPU outputs matched in all five trials and timing was near parity | [November 4 results](experiments/grpo_smoke/results/pkb1-adapter-480810/REPORT.md#november-4-evaluation) and [machine-readable evaluation summary](experiments/grpo_smoke/results/pkb1-adapter-480810/evaluation_summary.json) |
 | The earlier model-interface status and limitations are documented | [October 5 status](docs/assets/5Oct2026_Status.md) and [Manas evaluator handoff](docs/assets/Manas_Evaluator_Handoff.md) |
 
-For the first evaluator integration, use the [Manas evaluator handoff](docs/assets/Manas_Evaluator_Handoff.md). It links the exact task, candidate, run artifacts, and Scholar scripts and defines the correctness gate required before timing.
+The [evaluator handoff](docs/assets/Manas_Evaluator_Handoff.md) documents the task, candidate, and correctness checks used before timing.
 
 The complete operating instructions and pass criteria are in [`experiments/grpo_smoke/README.md`](experiments/grpo_smoke/README.md).
 
@@ -37,10 +40,12 @@ The wrapper creates an isolated environment and keeps downloaded models, package
 - Seed: `42`
 - Maximum new tokens: `2048`
 
-The archived ParallelKernelBench problem 1 candidate reproduces the reference algorithm. It validates the record format only; compilation, correctness, and performance remain marked `not_run`.
+The October 26 [generation record](experiments/grpo_smoke/results/pkb1-adapter-480810/attempt.json) preserves the pre-evaluation fields recorded on Scholar. The November 4 [evaluation summary](experiments/grpo_smoke/results/pkb1-adapter-480810/evaluation_summary.json) identifies the same file by attempt ID and SHA-256. The earlier October 5 CPU run used a provisional task and has its own attempt ID.
 
 ## Scope and provenance
 
-This is a student-maintained evidence repository prepared for course and project review. It is not an official Purdue University or Purdue Duality Lab release. The original project repository and unrelated team work are intentionally excluded. No credentials, private keys, model weights, package caches, or unpublished evaluator data are included.
+This is a student-maintained evidence repository prepared for course and project review. It is not an official Purdue University or Purdue Duality Lab release. The evaluation summary transcribes Manas Maligi's November 4, 2026 team report. The raw evaluator logs and model weights are outside this repository.
+
+[`MANIFEST.sha256`](MANIFEST.sha256) covers the files as stored in Git. Use an LF checkout or a Git archive to verify the checksums.
 
 No repository-wide reuse license is asserted in this snapshot. Referenced models, datasets, repositories, and software remain subject to their respective licenses.

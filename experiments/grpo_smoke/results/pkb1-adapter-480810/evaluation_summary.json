@@ -1,0 +1,36 @@
+{
+  "source": {
+    "type": "team_report",
+    "reported_by": "Manas Maligi",
+    "reported_on": "2026-11-04",
+    "raw_logs_included": false
+  },
+  "attempt_id": "69d2f9e944314603",
+  "candidate": {
+    "path": "1_allreduce_cuda.py",
+    "sha256": "45c57a796706255764bd120f804263353e79c7d9c9d380204276d437efb7c701"
+  },
+  "benchmark": {
+    "name": "ParallelKernelBench",
+    "revision": "3cc0f9b435010b4957ccf7b4b85791480c7c69a6",
+    "problem": "1_allreduce",
+    "backend": "cuda",
+    "task_contract": "task.json",
+    "system": "Purdue Scholar",
+    "gpu": "NVIDIA A40",
+    "world_size": 2
+  },
+  "correctness": {
+    "trials": 5,
+    "passed": 5,
+    "both_ranks_matched_every_trial": true,
+    "all_ok": true,
+    "harness_or_environment_failure": false
+  },
+  "timing": {
+    "reference_mean_ms": 0.345188,
+    "candidate_mean_ms": 0.344549,
+    "reference_over_candidate_ratio_of_means": 1.001855,
+    "reference_over_candidate_trial_ratios_approx": [0.984, 1.006, 1.007, 1.003, 1.011]
+  }
+}

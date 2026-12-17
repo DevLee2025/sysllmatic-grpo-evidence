@@ -1,8 +1,39 @@
 # PKB problem 1 checkpoint-5 candidate
 
-**Status: GENERATED; evaluation pending.** Scholar job `480810` completed with
-exit code 0 and produced one fixed candidate from the five-step LoRA checkpoint.
-Compilation, execution, correctness, and timing have not yet been run.
+**Evaluated November 4, 2026.** Scholar job `480810` generated one fixed
+candidate from the five-step LoRA checkpoint on October 26. Manas Maligi
+then tested that file on two Purdue Scholar NVIDIA A40 GPUs.
+
+## November 4 evaluation
+
+**Correctness:** Both ranks matched the reference on all five trials.
+ParallelKernelBench reported `all_ok: true` with no harness or environment
+failure. Each trial tested the same [candidate](1_allreduce_cuda.py).
+
+**Timing:** After correctness passed, Manas measured mean runtimes of
+0.345188 ms for the reference and 0.344549 ms for the candidate. Dividing
+the reference mean by the candidate mean gives **1.001855×**. Values above
+1× favor the candidate.
+
+| Timing trial | Reference time / candidate time (approx.) |
+|---|---:|
+| 1 | 0.984× |
+| 2 | 1.006× |
+| 3 | 1.007× |
+| 4 | 1.003× |
+| 5 | 1.011× |
+
+The roughly 0.2% difference between means was small relative to trial
+variation. Both implementations clone the input and call PyTorch's
+distributed all-reduce sum. We observed **performance parity** on this setup.
+Testing the effect of execution feedback requires a separate comparison of
+revisions with and without feedback.
+
+**Source:** Manas Maligi's November 4, 2026 team report for attempt
+`69d2f9e944314603`. The [evaluation summary](evaluation_summary.json)
+records the reported measurements. The original [attempt.json](attempt.json)
+and [generation manifest](generation_manifest.sha256) capture the October 26
+handoff, before evaluation. The raw evaluator logs are outside this snapshot.
 
 ## Identity
 
@@ -47,7 +78,8 @@ with this confirmed contract is required for a controlled adapter comparison.
 
 ## Files
 
-- `attempt.json`: complete model, adapter, task, generation, and empty evaluation metadata
+- `attempt.json`: model, adapter, task, and generation metadata as of October 26
+- `evaluation_summary.json`: reported November 4 correctness and timing results
 - `task.json`: exact confirmed task contract
 - `rendered_prompt.txt` and `raw_completion.txt`: exact model input and output
 - `generation_manifest.sha256`: hashes recorded on Scholar
